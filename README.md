@@ -13,9 +13,7 @@ Each analysis runs on the data nodes of a FLAME project. Images never leave the 
 | [duplicates](duplicates/) | finds corrupted images and duplicates between images and a reference set |
 | [ood](ood/) | out-of-distribution (anomaly) detection in 3D medical images |
 | [nnunet-liver](nnunet-liver/) | liver and liver tumour segmentation with nnU-Net |
-
-Body part regression for CT runs on FLAME as well. Its analysis lives in the
-[BodyPartRegression](https://github.com/MIC-DKFZ/BodyPartRegression/tree/feature-flame/flame) repository (branch `feature-flame`, folder `flame/`).
+| [bpr](bpr/) | body part regression: the examined body region of each CT volume |
 
 The analyses read images from the project's S3 data store, in any folder structure and also inside tar
 archives. FHIR data stores are not supported.
@@ -49,8 +47,7 @@ Each analysis has tests on synthetic data (`python -m pytest tests` in its folde
   README.md          usage
 ```
 
-Duplicate detection and the OOD pipeline share the same `input_crawler.py`. nnU-Net has its own, as it converts
-DICOM series with the MITK file converter.
+All analyses use the same `input_crawler.py`.
 
 ## License
 
